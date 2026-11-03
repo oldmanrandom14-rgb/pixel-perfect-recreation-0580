@@ -30,7 +30,7 @@ function Dissolution() {
         <CardHeader><CardTitle className="text-base">% Dissolved vs Time — Vessels 1–6 (mean ± SD)</CardTitle></CardHeader>
         <CardContent className="h-[380px]">
           <ResponsiveContainer>
-            <ComposedChart data={dissoRows} margin={{ left: 0, right: 16, top: 8 }}>
+            <ComposedChart data={dissoRows} margin={{ left: 0, right: 16, top: 8, bottom: 12 }}>
               <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
               <XAxis dataKey="t" {...axisProps} type="number" domain={[0, 60]} ticks={[0, 5, 10, 15, 20, 30, 45, 60]} label={{ value: "Time (min)", position: "insideBottom", offset: -2, fontSize: 11 }} />
               <YAxis {...axisProps} domain={[0, 105]} unit="%" />

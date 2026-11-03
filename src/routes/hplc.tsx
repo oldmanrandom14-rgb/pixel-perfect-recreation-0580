@@ -78,7 +78,7 @@ function Hplc() {
               </CardHeader>
               <CardContent className="h-64">
                 <ResponsiveContainer>
-                  <ComposedChart margin={{ left: 10, right: 10, top: 5 }}>
+                  <ComposedChart margin={{ left: 10, right: 10, top: 5, bottom: 12 }}>
                     <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
                     <XAxis dataKey="conc" type="number" domain={[70, 130]} {...axisProps} label={{ value: "Concentration (µg/mL)", position: "insideBottom", offset: -2, fontSize: 11 }} />
                     <YAxis {...axisProps} tickFormatter={(v) => `${(v / 1e6).toFixed(2)}M`} />

@@ -106,7 +106,7 @@ export const kineticModels = [
 // ---------- AI prediction (Weibull surrogate model) ----------
 export function predictProfile(d50: number, polymer: number, force: number) {
   // td: time to 63.2 % dissolved (min)
-  const td = 6 + 0.11 * d50 + 2.4 * polymer + 0.35 * force;
+  const td = 1 + 0.11 * d50 + 2.4 * polymer + 0.35 * force;
   const b = 1.05 + 0.02 * polymer;
   const pts = [];
   for (let t = 0; t <= 60; t += 2.5) {

@@ -62,7 +62,7 @@ function Predictions() {
             <CardHeader><CardTitle className="text-base">Predicted Dissolution Profile (95% CI)</CardTitle></CardHeader>
             <CardContent className="h-[360px]">
               <ResponsiveContainer>
-                <ComposedChart data={pts} margin={{ left: 0, right: 16, top: 8 }}>
+                <ComposedChart data={pts} margin={{ left: 0, right: 16, top: 8, bottom: 12 }}>
                   <defs>
                     <linearGradient id="ci" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stopColor="var(--primary)" stopOpacity={0.3} />
