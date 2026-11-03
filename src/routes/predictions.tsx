@@ -25,7 +25,7 @@ function Field({ id, label, unit, value, set, min, max, step }: { id: string; la
           <span className="w-8 text-xs text-muted-foreground">{unit}</span>
         </div>
       </div>
-      <Slider value={[value]} min={min} max={max} step={step} onValueChange={([v]) => set(v)} />
+      <Slider value={[value]} min={min} max={max} step={step} onValueChange={([v]) => set(v ?? value)} />
     </div>
   );
 }

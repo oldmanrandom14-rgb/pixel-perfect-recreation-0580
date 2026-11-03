@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { PageTitle } from "@/components/lab/ui-bits";
-import { atoms, bonds } from "@/lib/lab-data";
+import { atoms, bonds, type Atom } from "@/lib/lab-data";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/molecular")({
@@ -14,7 +14,7 @@ export const Route = createFileRoute("/molecular")({
 });
 
 type Rep = "wire" | "stick" | "ball";
-const elColor: Record<string, string> = { C: "--viewer-foreground", N: "--secondary", O: "--destructive", H: "--muted-foreground" };
+const elColor: Record<Atom["el"], string> = { C: "--viewer-foreground", N: "--secondary", O: "--destructive", H: "--muted-foreground" };
 const elR = { C: 0.38, N: 0.36, O: 0.35, H: 0.22 };
 
 function Molecular() {
@@ -51,7 +51,7 @@ function Molecular() {
       });
       const items: { z: number; f: () => void }[] = [];
       bonds.forEach(([i, j, order]) => {
-        const a = P[i], b = P[j];
+        const a = P[i]!, b = P[j]!;
         items.push({ z: (a.z + b.z) / 2 + 0.01, f: () => {
           ctx.lineCap = "round";
           const lw = rep === "wire" ? 1.5 : rep === "stick" ? 9 : 5;

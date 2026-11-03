@@ -9,9 +9,10 @@ export function linreg(xs: number[], ys: number[]) {
   const my = ys.reduce((a, b) => a + b, 0) / n;
   let sxy = 0, sxx = 0, syy = 0;
   for (let i = 0; i < n; i++) {
-    sxy += (xs[i] - mx) * (ys[i] - my);
-    sxx += (xs[i] - mx) ** 2;
-    syy += (ys[i] - my) ** 2;
+    const dx = xs[i]! - mx, dy = ys[i]! - my;
+    sxy += dx * dy;
+    sxx += dx ** 2;
+    syy += dy ** 2;
   }
   const slope = sxy / sxx;
   const intercept = my - slope * mx;
@@ -66,7 +67,7 @@ const vesselOffsets = [
 export const dissoReference = [0, 33.5, 58.9, 76.2, 86.4, 93.8, 97.6, 99.1];
 
 export const dissoRows = dissoTimes.map((t, i) => {
-  const v = vesselOffsets.map((o) => +(base[i] + o[i]).toFixed(1));
+  const v = vesselOffsets.map((o) => +(base[i]! + o[i]!).toFixed(1));
   const mean = v.reduce((a, b) => a + b, 0) / v.length;
   const sd = Math.sqrt(v.reduce((a, b) => a + (b - mean) ** 2, 0) / (v.length - 1));
   return {
@@ -75,21 +76,21 @@ export const dissoRows = dissoTimes.map((t, i) => {
     mean: +mean.toFixed(2),
     sd: +sd.toFixed(2),
     band: [+(mean - sd).toFixed(2), +(mean + sd).toFixed(2)] as [number, number],
-    ref: dissoReference[i],
+    ref: dissoReference[i]!,
   };
 });
 
 /** FDA f2 similarity, using time points up to first point where both ≥85 % (+1). */
 export function f2(test: number[], ref: number[]) {
   const n = test.length;
-  const sum = test.reduce((a, x, i) => a + (x - ref[i]) ** 2, 0);
+  const sum = test.reduce((a, x, i) => a + (x - ref[i]!) ** 2, 0);
   return 50 * Math.log10(100 / Math.sqrt(1 + sum / n));
 }
 
 const f2Idx = [1, 2, 3, 4];
 export const f2Value = f2(
-  f2Idx.map((i) => dissoRows[i].mean),
-  f2Idx.map((i) => dissoReference[i]),
+  f2Idx.map((i) => dissoRows[i]!.mean),
+  f2Idx.map((i) => dissoReference[i]!),
 );
 export const dissoVesselCount = 6;
 export const maxCvEarly = Math.max(
@@ -154,7 +155,7 @@ export const auditTrail = [
   ["2026-11-02 16:02:44", "m.haddad", "Attempted edit of locked result PCM-B2410-03", "—", "Rejected"],
   ["2026-11-02 09:12:10", "m.haddad", "Uploaded sst_B2410.csv", "—", "Verified"],
   ["2026-11-01 08:00:00", "system", "Daily integrity check — 1,284 records, 0 mismatches", "v1.0.4", "Verified"],
-].map(([ts, user, action, ver, status], i) => ({ ts, user, action, hash: hash(i + 7), ver, status }));
+].map(([ts, user, action, ver, status], i) => ({ ts: ts!, user: user!, action: action!, hash: hash(i + 7), ver: ver!, status: status! }));
 
 // ---------- Molecule (paracetamol, C8H9NO2) ----------
 export type Atom = { el: "C" | "N" | "O" | "H"; x: number; y: number; z: number };
