@@ -23,8 +23,8 @@ export function linreg(xs: number[], ys: number[]) {
 export const hplcStandards = [
   { id: "STD-01", conc: 80, area: 997320 },
   { id: "STD-02", conc: 90, area: 1121480 },
-  { id: "STD-03", conc: 100, area: 1245910 },
-  { id: "STD-04", conc: 110, area: 1371020 },
+  { id: "STD-03", conc: 100, area: 1241910 },
+  { id: "STD-04", conc: 110, area: 1374020 },
   { id: "STD-05", conc: 120, area: 1494750 },
 ];
 
@@ -44,7 +44,7 @@ const rawSamples = [
 
 /** Assay % of label claim; nominal sample concentration 100 µg/mL. Spec 95.0–105.0 %. */
 export function computeSamples(labelClaim: number, dilution: number) {
-  const nominal = (labelClaim / 500) * 100 * (dilution / 1000) * 10; // 100 µg/mL at defaults
+  const nominal = (labelClaim / 500) * 100 * (dilution / 1000); // 100 µg/mL at defaults
   return rawSamples.map((s) => {
     const conc = (s.area - hplcCal.intercept) / hplcCal.slope;
     const assay = (conc / nominal) * 100;

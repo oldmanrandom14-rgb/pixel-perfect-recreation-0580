@@ -50,7 +50,7 @@ function Hplc() {
         </div>
 
         <div className="space-y-6">
-          <div className="grid gap-6 xl:grid-cols-[1fr_1.3fr]">
+          <div className="grid gap-6 2xl:grid-cols-[1fr_1.3fr]">
             <Card>
               <CardHeader><CardTitle className="text-base">Standard Injections</CardTitle></CardHeader>
               <CardContent>
