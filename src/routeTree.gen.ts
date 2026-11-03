@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuditRouteImport } from './routes/audit'
+import { Route as DissolutionRouteImport } from './routes/dissolution'
+import { Route as HplcRouteImport } from './routes/hplc'
+import { Route as MolecularRouteImport } from './routes/molecular'
+import { Route as PredictionsRouteImport } from './routes/predictions'
+import { Route as SettingsRouteImport } from './routes/settings'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuditRoute = AuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DissolutionRoute = DissolutionRouteImport.update({
+  id: '/dissolution',
+  path: '/dissolution',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HplcRoute = HplcRouteImport.update({
+  id: '/hplc',
+  path: '/hplc',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MolecularRoute = MolecularRouteImport.update({
+  id: '/molecular',
+  path: '/molecular',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PredictionsRoute = PredictionsRouteImport.update({
+  id: '/predictions',
+  path: '/predictions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/audit': typeof AuditRoute
+  '/dissolution': typeof DissolutionRoute
+  '/hplc': typeof HplcRoute
+  '/molecular': typeof MolecularRoute
+  '/predictions': typeof PredictionsRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/audit': typeof AuditRoute
+  '/dissolution': typeof DissolutionRoute
+  '/hplc': typeof HplcRoute
+  '/molecular': typeof MolecularRoute
+  '/predictions': typeof PredictionsRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/audit': typeof AuditRoute
+  '/dissolution': typeof DissolutionRoute
+  '/hplc': typeof HplcRoute
+  '/molecular': typeof MolecularRoute
+  '/predictions': typeof PredictionsRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/audit'
+    | '/dissolution'
+    | '/hplc'
+    | '/molecular'
+    | '/predictions'
+    | '/settings'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/audit'
+    | '/dissolution'
+    | '/hplc'
+    | '/molecular'
+    | '/predictions'
+    | '/settings'
+  id:
+    | '__root__'
+    | '/'
+    | '/audit'
+    | '/dissolution'
+    | '/hplc'
+    | '/molecular'
+    | '/predictions'
+    | '/settings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuditRoute: typeof AuditRoute
+  DissolutionRoute: typeof DissolutionRoute
+  HplcRoute: typeof HplcRoute
+  MolecularRoute: typeof MolecularRoute
+  PredictionsRoute: typeof PredictionsRoute
+  SettingsRoute: typeof SettingsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/audit': {
+      id: '/audit'
+      path: '/audit'
+      fullPath: '/audit'
+      preLoaderRoute: typeof AuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dissolution': {
+      id: '/dissolution'
+      path: '/dissolution'
+      fullPath: '/dissolution'
+      preLoaderRoute: typeof DissolutionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hplc': {
+      id: '/hplc'
+      path: '/hplc'
+      fullPath: '/hplc'
+      preLoaderRoute: typeof HplcRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/molecular': {
+      id: '/molecular'
+      path: '/molecular'
+      fullPath: '/molecular'
+      preLoaderRoute: typeof MolecularRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/predictions': {
+      id: '/predictions'
+      path: '/predictions'
+      fullPath: '/predictions'
+      preLoaderRoute: typeof PredictionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuditRoute: AuditRoute,
+  DissolutionRoute: DissolutionRoute,
+  HplcRoute: HplcRoute,
+  MolecularRoute: MolecularRoute,
+  PredictionsRoute: PredictionsRoute,
+  SettingsRoute: SettingsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
