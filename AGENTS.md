@@ -8,3 +8,4 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+- Mock lab data and calculations (regression, f2, prediction model) live in src/lib/lab-data.ts; pages import from there so numbers stay consistent.
