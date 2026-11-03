@@ -39,7 +39,7 @@ function Molecular() {
       if (c.width !== w * dpr) { c.width = w * dpr; c.height = h * dpr; }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
-      const scale = Math.min(w, h) / 9 * s.zoom;
+      const scale = Math.min(w, h) / 11 * s.zoom;
       const P = atoms.map((a) => {
         const x = a.x - cx, y = a.y - cy, z = a.z;
         const x1 = x * Math.cos(s.ry) + z * Math.sin(s.ry);
@@ -89,10 +89,10 @@ function Molecular() {
     <div className="mx-auto max-w-7xl">
       <PageTitle title="3D Molecular Viewer" sub="Paracetamol (Acetaminophen) · PubChem CID 1983" />
       <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
-        <div className="relative overflow-hidden rounded-xl border bg-viewer">
+        <div className="relative min-h-[560px] overflow-hidden rounded-xl border bg-viewer">
           <canvas
             ref={canvas}
-            className="h-[560px] w-full cursor-grab active:cursor-grabbing"
+            className="h-full min-h-[560px] w-full cursor-grab active:cursor-grabbing"
             onPointerDown={(e) => { s.drag = { x: e.clientX, y: e.clientY }; (e.target as HTMLElement).setPointerCapture(e.pointerId); }}
             onPointerMove={(e) => { if (!s.drag) return; s.ry += (e.clientX - s.drag.x) * 0.01; s.rx += (e.clientY - s.drag.y) * 0.01; s.drag = { x: e.clientX, y: e.clientY }; }}
             onPointerUp={() => (s.drag = null)}
