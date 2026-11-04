@@ -10,21 +10,38 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuditRouteImport } from './routes/audit'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DissolutionRouteImport } from './routes/dissolution'
 import { Route as HplcRouteImport } from './routes/hplc'
 import { Route as MolecularRouteImport } from './routes/molecular'
 import { Route as PredictionsRouteImport } from './routes/predictions'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as AuthenticatedBatchesRouteImport } from './routes/_authenticated/batches'
+import { Route as AuthenticatedFormulationsRouteImport } from './routes/_authenticated/formulations'
+import { Route as AuthenticatedImportsRouteImport } from './routes/_authenticated/imports'
+import { Route as AuthenticatedLabAuditRouteImport } from './routes/_authenticated/lab-audit'
+import { Route as AuthenticatedProjectsRouteImport } from './routes/_authenticated/projects'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuditRoute = AuditRouteImport.update({
   id: '/audit',
   path: '/audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DissolutionRoute = DissolutionRouteImport.update({
@@ -47,77 +64,155 @@ const PredictionsRoute = PredictionsRouteImport.update({
   path: '/predictions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedBatchesRoute = AuthenticatedBatchesRouteImport.update({
+  id: '/batches',
+  path: '/batches',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedFormulationsRoute =
+  AuthenticatedFormulationsRouteImport.update({
+    id: '/formulations',
+    path: '/formulations',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedImportsRoute = AuthenticatedImportsRouteImport.update({
+  id: '/imports',
+  path: '/imports',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedLabAuditRoute = AuthenticatedLabAuditRouteImport.update({
+  id: '/lab-audit',
+  path: '/lab-audit',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedProjectsRoute = AuthenticatedProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/audit': typeof AuditRoute
+  '/auth': typeof AuthRoute
   '/dissolution': typeof DissolutionRoute
   '/hplc': typeof HplcRoute
   '/molecular': typeof MolecularRoute
   '/predictions': typeof PredictionsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
+  '/batches': typeof AuthenticatedBatchesRoute
+  '/formulations': typeof AuthenticatedFormulationsRoute
+  '/imports': typeof AuthenticatedImportsRoute
+  '/lab-audit': typeof AuthenticatedLabAuditRoute
+  '/projects': typeof AuthenticatedProjectsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/audit': typeof AuditRoute
+  '/auth': typeof AuthRoute
   '/dissolution': typeof DissolutionRoute
   '/hplc': typeof HplcRoute
   '/molecular': typeof MolecularRoute
   '/predictions': typeof PredictionsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
+  '/batches': typeof AuthenticatedBatchesRoute
+  '/formulations': typeof AuthenticatedFormulationsRoute
+  '/imports': typeof AuthenticatedImportsRoute
+  '/lab-audit': typeof AuthenticatedLabAuditRoute
+  '/projects': typeof AuthenticatedProjectsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/audit': typeof AuditRoute
+  '/auth': typeof AuthRoute
   '/dissolution': typeof DissolutionRoute
   '/hplc': typeof HplcRoute
   '/molecular': typeof MolecularRoute
   '/predictions': typeof PredictionsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
+  '/_authenticated/batches': typeof AuthenticatedBatchesRoute
+  '/_authenticated/formulations': typeof AuthenticatedFormulationsRoute
+  '/_authenticated/imports': typeof AuthenticatedImportsRoute
+  '/_authenticated/lab-audit': typeof AuthenticatedLabAuditRoute
+  '/_authenticated/projects': typeof AuthenticatedProjectsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/audit'
+    | '/auth'
     | '/dissolution'
     | '/hplc'
     | '/molecular'
     | '/predictions'
+    | '/reset-password'
     | '/settings'
+    | '/batches'
+    | '/formulations'
+    | '/imports'
+    | '/lab-audit'
+    | '/projects'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/audit'
+    | '/auth'
     | '/dissolution'
     | '/hplc'
     | '/molecular'
     | '/predictions'
+    | '/reset-password'
     | '/settings'
+    | '/batches'
+    | '/formulations'
+    | '/imports'
+    | '/lab-audit'
+    | '/projects'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/audit'
+    | '/auth'
     | '/dissolution'
     | '/hplc'
     | '/molecular'
     | '/predictions'
+    | '/reset-password'
     | '/settings'
+    | '/_authenticated/batches'
+    | '/_authenticated/formulations'
+    | '/_authenticated/imports'
+    | '/_authenticated/lab-audit'
+    | '/_authenticated/projects'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuditRoute: typeof AuditRoute
+  AuthRoute: typeof AuthRoute
   DissolutionRoute: typeof DissolutionRoute
   HplcRoute: typeof HplcRoute
   MolecularRoute: typeof MolecularRoute
   PredictionsRoute: typeof PredictionsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SettingsRoute: typeof SettingsRoute
 }
 
@@ -130,11 +225,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/audit': {
       id: '/audit'
       path: '/audit'
       fullPath: '/audit'
       preLoaderRoute: typeof AuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dissolution': {
@@ -165,6 +274,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PredictionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
@@ -172,16 +288,73 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/batches': {
+      id: '/_authenticated/batches'
+      path: '/batches'
+      fullPath: '/batches'
+      preLoaderRoute: typeof AuthenticatedBatchesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/formulations': {
+      id: '/_authenticated/formulations'
+      path: '/formulations'
+      fullPath: '/formulations'
+      preLoaderRoute: typeof AuthenticatedFormulationsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/imports': {
+      id: '/_authenticated/imports'
+      path: '/imports'
+      fullPath: '/imports'
+      preLoaderRoute: typeof AuthenticatedImportsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/lab-audit': {
+      id: '/_authenticated/lab-audit'
+      path: '/lab-audit'
+      fullPath: '/lab-audit'
+      preLoaderRoute: typeof AuthenticatedLabAuditRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/projects': {
+      id: '/_authenticated/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof AuthenticatedProjectsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedBatchesRoute: typeof AuthenticatedBatchesRoute
+  AuthenticatedFormulationsRoute: typeof AuthenticatedFormulationsRoute
+  AuthenticatedImportsRoute: typeof AuthenticatedImportsRoute
+  AuthenticatedLabAuditRoute: typeof AuthenticatedLabAuditRoute
+  AuthenticatedProjectsRoute: typeof AuthenticatedProjectsRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedBatchesRoute: AuthenticatedBatchesRoute,
+  AuthenticatedFormulationsRoute: AuthenticatedFormulationsRoute,
+  AuthenticatedImportsRoute: AuthenticatedImportsRoute,
+  AuthenticatedLabAuditRoute: AuthenticatedLabAuditRoute,
+  AuthenticatedProjectsRoute: AuthenticatedProjectsRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuditRoute: AuditRoute,
+  AuthRoute: AuthRoute,
   DissolutionRoute: DissolutionRoute,
   HplcRoute: HplcRoute,
   MolecularRoute: MolecularRoute,
   PredictionsRoute: PredictionsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SettingsRoute: SettingsRoute,
 }
 export const routeTree = rootRouteImport
