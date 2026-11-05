@@ -8,6 +8,13 @@
       "when": 1793795595959,
       "tag": "0000_laboratory_foundation",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793859888034,
+      "tag": "0001_harden_original_registration",
+      "breakpoints": true
     }
   ]
 }

@@ -72,7 +72,7 @@ function Dissolution() {
               <div className="pb-2 text-sm text-muted-foreground">f2 ≥ 50 indicates similarity</div>
             </div>
             <div className="mt-3 flex items-center gap-2 text-sm text-success">
-              <CheckCircle2 className="h-4 w-4" /> Profiles similar (points 5–20 min)
+              <CheckCircle2 className="h-4 w-4" /> Exploratory numerical comparison only (5–20 min); regulatory validity not established
             </div>
             <div className="mt-4 space-y-2">
               {warnings.map((w) => (

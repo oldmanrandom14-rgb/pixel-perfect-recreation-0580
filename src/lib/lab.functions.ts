@@ -39,6 +39,9 @@ export const registerOriginal = createServerFn({method:'POST'}).middleware([requ
   validateOriginal(data.original_filename,original.size);
   const checksum=await sha256(await original.arrayBuffer());
   if(checksum!==data.sha256_checksum || original.size!==data.file_size_bytes)throw new Error('Original file verification failed.');
-  const {data:record,error}=await context.supabase.from('raw_files').insert({...data,sha256_checksum:checksum,file_size_bytes:original.size,uploaded_by:context.userId}).select().single();
+  const {data:batch,error:batchError}=await context.supabase.from('batches').select('id').eq('id',data.batch_id).single();
+  if(batchError || !batch)throw new Error('Batch is unavailable.');
+  const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
+  const {data:record,error}=await supabaseAdmin.from('raw_files').insert({...data,sha256_checksum:checksum,file_size_bytes:original.size,uploaded_by:context.userId}).select().single();
   if(error)throw new Error(error.message);return record;
 });

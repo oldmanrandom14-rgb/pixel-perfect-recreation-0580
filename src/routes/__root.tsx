@@ -15,6 +15,8 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/lab/app-sidebar";
 import { AppHeader } from "@/components/lab/app-header";
+import { LabSession } from '@/components/lab/session';
+import { useRouterState } from '@tanstack/react-router';
 
 function NotFoundComponent() {
   return (
@@ -119,19 +121,24 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const path = useRouterState({select:r=>r.location.pathname});
+  const demo = ['/','/hplc','/dissolution','/molecular','/audit','/settings'].includes(path);
 
   return (
     <QueryClientProvider client={queryClient}>
+      <LabSession>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <SidebarProvider>
         <AppSidebar />
         <SidebarInset>
           <AppHeader />
           <main className="flex-1 p-4 md:p-6 lg:p-8">
+            {demo && <div className="mb-5 border-l-4 border-warning bg-warning-soft px-4 py-3 text-sm text-warning">Demonstration only — sample records and controls are not connected to measured laboratory data. No regulatory validation claimed.</div>}
             <Outlet />
           </main>
         </SidebarInset>
       </SidebarProvider>
+      </LabSession>
     </QueryClientProvider>
   );
 }

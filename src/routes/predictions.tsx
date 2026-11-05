@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Sparkles } from "lucide-react";
+import { Sparkles, Lock } from "lucide-react";
 import { Area, CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -11,9 +11,12 @@ import { predictProfile } from "@/lib/lab-data";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/predictions")({
-  head: () => seo("AI/ML Predictions", "Predict dissolution profiles from formulation variables with confidence intervals."),
-  component: Predictions,
+  head: () => seo("AI/ML Predictions", "Disabled exploratory prediction module; no validated training dataset is available."),
+  component: DisabledPredictions,
 });
+function DisabledPredictions() {
+  return <section className="mx-auto max-w-7xl"><PageTitle title="AI/ML Predictions" sub="Disabled · No validated model or training dataset"/><div className="border-y py-10"><Lock className="mb-4 h-8 w-8 text-muted-foreground"/><h2 className="font-semibold">Awaiting validated laboratory data</h2><p className="mt-2 max-w-xl text-sm text-muted-foreground">Predictions are not measured results. Model training, evaluation and uncertainty validation are not implemented.</p></div></section>;
+}
 
 function Field({ id, label, unit, value, set, min, max, step }: { id: string; label: string; unit: string; value: number; set: (n: number) => void; min: number; max: number; step: number }) {
   return (

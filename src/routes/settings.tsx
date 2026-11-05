@@ -20,13 +20,13 @@ const opts = [
 function Settings() {
   return (
     <div className="mx-auto max-w-3xl">
-      <PageTitle title="Settings" sub="Compliance and workflow preferences" />
+      <PageTitle title="Demonstration Settings" sub="These controls do not enforce laboratory policies" />
       <Card>
         <CardHeader><CardTitle className="text-base">Data Integrity</CardTitle></CardHeader>
         <CardContent className="space-y-4">
           {opts.map(([l, d]) => (
             <div key={l} className="flex items-center justify-between">
-              <Label htmlFor={l}>{l}</Label><Switch id={l} defaultChecked={d} />
+              <Label htmlFor={l}>{l}</Label><Switch id={l} defaultChecked={d} disabled />
             </div>
           ))}
         </CardContent>

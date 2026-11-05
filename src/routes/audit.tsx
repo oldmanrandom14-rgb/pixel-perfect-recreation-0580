@@ -7,7 +7,7 @@ import { auditTrail } from "@/lib/lab-data";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/audit")({
-  head: () => seo("Audit & Data Integrity", "Read-only 21 CFR Part 11 audit trail with SHA-256 file hashes."),
+  head: () => seo("Demonstration Audit", "Illustrative audit records, not the live laboratory ledger."),
   component: Audit,
 });
 
@@ -15,8 +15,8 @@ function Audit() {
   return (
     <div className="mx-auto max-w-7xl">
       <PageTitle
-        title="Audit Trail & Data Integrity"
-        sub="21 CFR Part 11 · ALCOA+ · Records are immutable and time-stamped (UTC+3)"
+        title="Demonstration Audit Records"
+        sub="Illustrative events and hashes · Live laboratory audit is available to administrators through the account menu"
         right={<span className="inline-flex items-center gap-1.5 rounded-md bg-muted px-3 py-1.5 text-xs font-medium text-muted-foreground"><Lock className="h-3.5 w-3.5" /> Read-only</span>}
       />
       <Card>
