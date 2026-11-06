@@ -135,6 +135,104 @@ export type Database = {
           },
         ]
       }
+      hplc_calculations: {
+        Row: {
+          calibration_id: string | null
+          created_at: string
+          created_by: string
+          dataset_id: string
+          engine_version: string
+          id: string
+          kind: string
+          parameters: Json
+          result: Json
+        }
+        Insert: {
+          calibration_id?: string | null
+          created_at?: string
+          created_by: string
+          dataset_id: string
+          engine_version: string
+          id?: string
+          kind: string
+          parameters: Json
+          result: Json
+        }
+        Update: {
+          calibration_id?: string | null
+          created_at?: string
+          created_by?: string
+          dataset_id?: string
+          engine_version?: string
+          id?: string
+          kind?: string
+          parameters?: Json
+          result?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hplc_calculations_calibration_id_fkey"
+            columns: ["calibration_id"]
+            isOneToOne: false
+            referencedRelation: "hplc_calculations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "hplc_calculations_dataset_id_fkey"
+            columns: ["dataset_id"]
+            isOneToOne: false
+            referencedRelation: "hplc_datasets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      hplc_datasets: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          kind: string
+          mapping: Json
+          parser_version: string
+          raw_file_id: string
+          rows: Json
+          validation_messages: Json
+          validation_status: string
+        }
+        Insert: {
+          created_at?: string
+          created_by: string
+          id?: string
+          kind: string
+          mapping: Json
+          parser_version: string
+          raw_file_id: string
+          rows: Json
+          validation_messages: Json
+          validation_status: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          kind?: string
+          mapping?: Json
+          parser_version?: string
+          raw_file_id?: string
+          rows?: Json
+          validation_messages?: Json
+          validation_status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hplc_datasets_raw_file_id_fkey"
+            columns: ["raw_file_id"]
+            isOneToOne: false
+            referencedRelation: "raw_files"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
