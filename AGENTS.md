@@ -9,7 +9,9 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 - Mock lab data and calculations (regression, f2, prediction model) live in src/lib/lab-data.ts; pages import from there so numbers stay consistent.
-- Live laboratory record pages use the `_authenticated` gate and `lab.functions.ts` with RLS-scoped clients; demo analytical screens stay distinct to prevent mixing fixtures with measured data.
+- Live laboratory record pages use the `_authenticated` gate and authenticated `*.functions.ts` with RLS-scoped clients; demo analytical screens stay distinct to prevent mixing fixtures with measured data.
 - Store originals in private `lab-originals` storage without overwrite/delete policies; register only after server-side checksum verification so stored bytes determine provenance.
 - Raw-file metadata insertion is privileged only after an authenticated writer check, owner path check, RLS-visible batch and stored-byte verification; revoke browser INSERT to prevent bypassing checksums.
 - Profiles hold names only and protected user_roles hold permissions; new accounts have no lab role until explicitly assigned to prevent public signup granting laboratory access.
+- Live HPLC math is pure in hplc-engine.ts; only authenticated writer-checked server functions persist mapped datasets and results from checksum-verified originals, keeping scientific inputs independent of demo fixtures.
+- HPLC datasets and calculations are append-only versions with server-only insertion, source references and creation audits; corrections create new records to preserve provenance.

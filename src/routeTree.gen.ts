@@ -21,6 +21,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as AuthenticatedBatchesRouteImport } from './routes/_authenticated/batches'
 import { Route as AuthenticatedFormulationsRouteImport } from './routes/_authenticated/formulations'
+import { Route as AuthenticatedHplcLabRouteImport } from './routes/_authenticated/hplc-lab'
 import { Route as AuthenticatedImportsRouteImport } from './routes/_authenticated/imports'
 import { Route as AuthenticatedLabAuditRouteImport } from './routes/_authenticated/lab-audit'
 import { Route as AuthenticatedProjectsRouteImport } from './routes/_authenticated/projects'
@@ -85,6 +86,11 @@ const AuthenticatedFormulationsRoute =
     path: '/formulations',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedHplcLabRoute = AuthenticatedHplcLabRouteImport.update({
+  id: '/hplc-lab',
+  path: '/hplc-lab',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedImportsRoute = AuthenticatedImportsRouteImport.update({
   id: '/imports',
   path: '/imports',
@@ -113,6 +119,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/batches': typeof AuthenticatedBatchesRoute
   '/formulations': typeof AuthenticatedFormulationsRoute
+  '/hplc-lab': typeof AuthenticatedHplcLabRoute
   '/imports': typeof AuthenticatedImportsRoute
   '/lab-audit': typeof AuthenticatedLabAuditRoute
   '/projects': typeof AuthenticatedProjectsRoute
@@ -129,6 +136,7 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/batches': typeof AuthenticatedBatchesRoute
   '/formulations': typeof AuthenticatedFormulationsRoute
+  '/hplc-lab': typeof AuthenticatedHplcLabRoute
   '/imports': typeof AuthenticatedImportsRoute
   '/lab-audit': typeof AuthenticatedLabAuditRoute
   '/projects': typeof AuthenticatedProjectsRoute
@@ -147,6 +155,7 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRoute
   '/_authenticated/batches': typeof AuthenticatedBatchesRoute
   '/_authenticated/formulations': typeof AuthenticatedFormulationsRoute
+  '/_authenticated/hplc-lab': typeof AuthenticatedHplcLabRoute
   '/_authenticated/imports': typeof AuthenticatedImportsRoute
   '/_authenticated/lab-audit': typeof AuthenticatedLabAuditRoute
   '/_authenticated/projects': typeof AuthenticatedProjectsRoute
@@ -165,6 +174,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/batches'
     | '/formulations'
+    | '/hplc-lab'
     | '/imports'
     | '/lab-audit'
     | '/projects'
@@ -181,6 +191,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/batches'
     | '/formulations'
+    | '/hplc-lab'
     | '/imports'
     | '/lab-audit'
     | '/projects'
@@ -198,6 +209,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/_authenticated/batches'
     | '/_authenticated/formulations'
+    | '/_authenticated/hplc-lab'
     | '/_authenticated/imports'
     | '/_authenticated/lab-audit'
     | '/_authenticated/projects'
@@ -302,6 +314,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedFormulationsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/hplc-lab': {
+      id: '/_authenticated/hplc-lab'
+      path: '/hplc-lab'
+      fullPath: '/hplc-lab'
+      preLoaderRoute: typeof AuthenticatedHplcLabRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/imports': {
       id: '/_authenticated/imports'
       path: '/imports'
@@ -329,6 +348,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedBatchesRoute: typeof AuthenticatedBatchesRoute
   AuthenticatedFormulationsRoute: typeof AuthenticatedFormulationsRoute
+  AuthenticatedHplcLabRoute: typeof AuthenticatedHplcLabRoute
   AuthenticatedImportsRoute: typeof AuthenticatedImportsRoute
   AuthenticatedLabAuditRoute: typeof AuthenticatedLabAuditRoute
   AuthenticatedProjectsRoute: typeof AuthenticatedProjectsRoute
@@ -337,6 +357,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedBatchesRoute: AuthenticatedBatchesRoute,
   AuthenticatedFormulationsRoute: AuthenticatedFormulationsRoute,
+  AuthenticatedHplcLabRoute: AuthenticatedHplcLabRoute,
   AuthenticatedImportsRoute: AuthenticatedImportsRoute,
   AuthenticatedLabAuditRoute: AuthenticatedLabAuditRoute,
   AuthenticatedProjectsRoute: AuthenticatedProjectsRoute,
