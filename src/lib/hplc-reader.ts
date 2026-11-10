@@ -6,8 +6,8 @@ export async function readAnalyticalFile(bytes: ArrayBuffer, filename: string, s
   let matrix: string[][]; let sheets: string[]=[];
   if(filename.toLowerCase().endsWith('.xlsx')) {
     const workbook=await readXlsxFile(bytes);
-    sheets=workbook.map(s=>s.name);
-    const sheet=sheetName?workbook.find(s=>s.name===sheetName):workbook[0];
+    sheets=workbook.map(s=>s.sheet);
+    const sheet=sheetName?workbook.find(s=>s.sheet===sheetName):workbook[0];
     if(!sheet)throw new Error('Worksheet not found.');
     matrix=sheet.data.map(row=>row.map(cell=>cell instanceof Date?cell.toISOString():String(cell??'')));
   } else {
