@@ -22,6 +22,14 @@ export const previewHplc=createServerFn({method:'POST'}).middleware([requireSupa
   const parsed=await readAnalyticalFile(bytes,file.original_filename,data.sheet);
   return {...parsed,rows:parsed.rows.slice(0,10),totalRows:parsed.rows.length,kind:file.category};
 });
+export const checkHplc=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(sourceInput.extend({mapping:z.record(z.string(),z.string())})).handler(async({data,context})=>{
+  const {data:file,error}=await context.supabase.from('raw_files').select('*').eq('id',data.rawFileId).single();
+  if(error||!file||(file.category!=='hplc_calibration'&&file.category!=='hplc_sample'))throw new Error('HPLC original unavailable.');
+  const {data:blob,error:downloadError}=await context.supabase.storage.from('lab-originals').download(file.storage_path);if(downloadError||!blob)throw new Error('Original unavailable.');
+  const bytes=await blob.arrayBuffer();if(await sha256(bytes)!==file.sha256_checksum||bytes.byteLength!==file.file_size_bytes)throw new Error('Original checksum mismatch.');
+  try{const parsed=await readAnalyticalFile(bytes,file.original_filename,data.sheet);const v=mapRows(parsed.headers,parsed.rows,data.mapping,file.category);return {status:v.status,messages:v.messages,rowCount:v.rows.length};}
+  catch(e){return {status:'invalid' as const,messages:[e instanceof Error?e.message:'Unable to parse original.'],rowCount:0};}
+});
 export const importHplc=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(sourceInput.extend({mapping:z.record(z.string(),z.string())})).handler(async({data,context})=>{
   const {data:allowed,error:roleError}=await context.supabase.rpc('can_write_lab');if(roleError||!allowed)throw new Error('Analyst or administrator access required.');
   const {data:file,error}=await context.supabase.from('raw_files').select('*').eq('id',data.rawFileId).single();

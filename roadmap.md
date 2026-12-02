@@ -1,8 +1,8 @@
 # Pharmaceutical laboratory platform
 
 - [x] Phase 1 foundation: accounts, profiles, role-controlled project/formulation/batch creation, private immutable original-file access, creation audit records, tests and setup notes.
-- [x] Phase 2 core: mapped CSV/TXT/XLSX HPLC imports, linear calibration and drug-amount-per-unit assay with preserved provenance. Optional model/metadata extensions are documented as deferred.
-- [ ] Phase 3: dissolution imports, configurable correction, validated metrics and f2 checks.
+- [x] Phase 2 core (re-verified; pre-save import check for unsupported formats, missing columns and invalid values added): mapped CSV/TXT/XLSX HPLC imports, linear calibration and drug-amount-per-unit assay with preserved provenance. Optional model/metadata extensions are documented as deferred.
+- [ ] Phase 3 (next, awaiting dissolution calculation basis from owner): dissolution imports, configurable correction, validated metrics and f2 checks.
 - [ ] Phase 4: traceable exports, comparisons, review and administration.
 - [ ] Phase 5: golden datasets, integration verification and validation documents.
 - [ ] Phase 6: optional validated-data ML module, disabled by default.

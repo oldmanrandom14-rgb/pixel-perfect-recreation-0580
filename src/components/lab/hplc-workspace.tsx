@@ -12,7 +12,7 @@ import { Table,TableBody,TableCell,TableHead,TableHeader,TableRow } from '@/comp
 import { PageTitle,tooltipStyle,axisProps } from './ui-bits';
 import { labQuery } from '@/lib/lab-query';
 import { hplcQuery } from '@/lib/hplc-query';
-import { previewHplc,importHplc,runHplc } from '@/lib/hplc.functions';
+import { previewHplc,checkHplc,importHplc,runHplc } from '@/lib/hplc.functions';
 import { fields,type HplcKind,type CalibrationResult,calculateAssay } from '@/lib/hplc-engine';
 import { canCreate } from '@/lib/lab-foundation';
 type Preview=Awaited<ReturnType<typeof previewHplc>>;
@@ -22,14 +22,15 @@ const optional=(s:string)=>s.trim()===''?null:Number(s);
 const number=(n:number)=>n.toLocaleString(undefined,{maximumFractionDigits:6});
 export function HplcWorkspace(){
   const {data:lab}=useSuspenseQuery(labQuery);const {data}=useSuspenseQuery(hplcQuery);const qc=useQueryClient();
-  const previewFn=useServerFn(previewHplc),importFn=useServerFn(importHplc),calculateFn=useServerFn(runHplc);
+  const previewFn=useServerFn(previewHplc),importFn=useServerFn(importHplc),calculateFn=useServerFn(runHplc),checkFn=useServerFn(checkHplc);
+  const [check,setCheck]=useState<Awaited<ReturnType<typeof checkHplc>>|null>(null);
   const [fileId,setFileId]=useState(''),[sheet,setSheet]=useState(''),[preview,setPreview]=useState<Preview|null>(null),[mapping,setMapping]=useState<Record<string,string>>({});
   const [datasetId,setDatasetId]=useState(''),[calibrationId,setCalibrationId]=useState(''),[selectedId,setSelectedId]=useState('');
   const [unit,setUnit]=useState(''),[r2,setR2]=useState(''),[maxError,setMaxError]=useState(''),[lower,setLower]=useState(''),[upper,setUpper]=useState('');
   const [busy,setBusy]=useState(false),[message,setMessage]=useState('');
   const writable=canCreate(lab.roles),dataset=data.datasets.find(d=>d.id===datasetId),selected=data.calculations.find(c=>c.id===selectedId)??data.calculations[0];
   async function action(fn:()=>Promise<void>){setBusy(true);setMessage('');try{await fn();}catch(e){setMessage(e instanceof Error?e.message:'Unable to process data.');}finally{setBusy(false);}}
-  async function loadPreview(id:string,worksheet?:string){setPreview(null);setMapping({});setFileId(id);setSheet(worksheet??'');await action(async()=>{const p=await previewFn({data:{rawFileId:id,sheet:worksheet}});setPreview(p);setMapping(Object.fromEntries(fields[p.kind as HplcKind].filter(f=>p.headers.includes(f)).map(f=>[f,f])));});}
+  async function loadPreview(id:string,worksheet?:string){setPreview(null);setCheck(null);setMapping({});setFileId(id);setSheet(worksheet??'');await action(async()=>{const p=await previewFn({data:{rawFileId:id,sheet:worksheet}});setPreview(p);setMapping(Object.fromEntries(fields[p.kind as HplcKind].filter(f=>p.headers.includes(f)).map(f=>[f,f])));});}
   function template(kind:HplcKind){const csv=fields[kind].join(',')+'\n';const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download=`${kind}_template.csv`;a.click();URL.revokeObjectURL(url);}
   const cal=selected?.kind==='calibration'?selected.result as unknown as CalibrationResult:null;
   const assay=selected?.kind==='assay'?selected.result as unknown as ReturnType<typeof calculateAssay>:null;
@@ -40,10 +41,14 @@ export function HplcWorkspace(){
   {message&&<p role="status" className="break-words border-l-4 border-primary bg-accent p-4 text-sm">{message}</p>}
   <div className="space-y-4 border-y py-6"><h2 className="flex items-center gap-2 text-lg font-semibold"><FileCheck className="h-5 w-5 text-primary"/>Mapped import</h2>
   <Choice label="HPLC original" value={fileId} onChange={v=>void loadPreview(v)} items={lab.files.filter(f=>f.category==='hplc_calibration'||f.category==='hplc_sample').map(f=>({id:f.id,name:`${f.original_filename} · ${f.method}`}))}/>
-  {preview&&<>{preview.sheets.length>0&&<Choice label="Worksheet" value={sheet||preview.sheets[0]||''} onChange={v=>void loadPreview(fileId,v)} items={preview.sheets.map(s=>({id:s,name:s}))}/>}<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{fields[preview.kind as HplcKind].map(f=><Choice key={f} label={f.replaceAll('_',' ')} value={mapping[f]??''} onChange={v=>setMapping(m=>({...m,[f]:v}))} items={preview.headers.map(h=>({id:h,name:h}))}/>)}</div>
+  {preview&&<>{preview.sheets.length>0&&<Choice label="Worksheet" value={sheet||preview.sheets[0]||''} onChange={v=>void loadPreview(fileId,v)} items={preview.sheets.map(s=>({id:s,name:s}))}/>}<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{fields[preview.kind as HplcKind].map(f=><Choice key={f} label={f.replaceAll('_',' ')} value={mapping[f]??''} onChange={v=>{setCheck(null);setMapping(m=>({...m,[f]:v}));}} items={preview.headers.map(h=>({id:h,name:h}))}/>)}</div>
   <p className="text-sm text-muted-foreground">{preview.totalRows} rows · {preview.kind==='hplc_calibration'?'Method-defined effective standard concentrations; no additional potency correction.':'Preparation volume in mL; dilution factor dimensionless; units prepared is the number of dosage units extracted.'}</p>
   <div className="overflow-x-auto"><Table><TableHeader><TableRow>{preview.headers.map(h=><TableHead key={h}>{h}</TableHead>)}</TableRow></TableHeader><TableBody>{preview.rows.map((r,i)=><TableRow key={i}>{r.map((c,j)=><TableCell key={j}>{c}</TableCell>)}</TableRow>)}</TableBody></Table></div>
-  <Button disabled={busy||!writable} onClick={()=>void action(async()=>{const saved=await importFn({data:{rawFileId:fileId,sheet:sheet||undefined,mapping}});await qc.invalidateQueries({queryKey:hplcQuery.queryKey});setDatasetId(saved.id);setMessage(saved.validation_status==='valid'?'Validated dataset saved. Original unchanged.':'Invalid import report saved. Original unchanged.');})}>Validate and save import</Button></>}
+  <div className="flex flex-wrap gap-2"><Button variant="outline" disabled={busy} onClick={()=>void action(async()=>setCheck(await checkFn({data:{rawFileId:fileId,sheet:sheet||undefined,mapping}})))}>Check import</Button>
+  <Button disabled={busy||!writable||!check} onClick={()=>void action(async()=>{const saved=await importFn({data:{rawFileId:fileId,sheet:sheet||undefined,mapping}});await qc.invalidateQueries({queryKey:hplcQuery.queryKey});setDatasetId(saved.id);setMessage(saved.validation_status==='valid'?'Validated dataset saved. Original unchanged.':'Invalid import report saved. Original unchanged.');})}>{check?.status==='invalid'?'Save failed-import report':'Save validated import'}</Button></div>
+  {!check&&<p className="text-sm text-muted-foreground">Run “Check import” before saving.</p>}
+  {check?.status==='valid'&&<p role="status" className="border-l-4 border-success bg-success-soft p-3 text-sm">All {check.rowCount} rows passed: supported format, required columns mapped, HPLC values valid.</p>}
+  {check?.status==='invalid'&&<div role="alert" className="border-l-4 border-destructive bg-destructive-soft p-3 text-sm text-destructive"><p className="font-medium">{check.messages.length} issue(s) found — results cannot be calculated from this import.</p><ul className="mt-1 list-disc space-y-0.5 pl-5">{check.messages.slice(0,50).map((m,i)=><li key={i}>{m}</li>)}</ul>{check.messages.length>50&&<p>…and {check.messages.length-50} more.</p>}</div>}</>}
   {!preview&&<p className="text-sm text-muted-foreground">{busy?'Reading original…':'No original selected.'}</p>}</div>
   <div className="space-y-4"><h2 className="flex items-center gap-2 text-lg font-semibold"><Calculator className="h-5 w-5 text-primary"/>Calculation</h2>
   <Choice label="Parsed dataset" value={datasetId} onChange={setDatasetId} items={data.datasets.map(d=>({id:d.id,name:`${lab.files.find(f=>f.id===d.raw_file_id)?.original_filename??d.id} · ${d.validation_status} · ${d.id.slice(0,8)}`}))}/>

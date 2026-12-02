@@ -1,7 +1,17 @@
 import Papa from 'papaparse';
 import readXlsxFile from 'read-excel-file/web-worker';
 
+export const SUPPORTED_HPLC_FORMATS = ['.csv', '.txt', '.xlsx'] as const;
+export function checkHplcFormat(filename: string) {
+  const name = filename.toLowerCase();
+  const ext = name.includes('.') ? name.slice(name.lastIndexOf('.')) : '';
+  if ((SUPPORTED_HPLC_FORMATS as readonly string[]).includes(ext)) return null;
+  const legacy = ['.xls', '.xlsm', '.xlsb', '.ods', '.numbers'].includes(ext);
+  return `Unsupported spreadsheet format "${ext || 'none'}". ${legacy ? 'Re-save the original as .xlsx or .csv; ' : ''}supported formats: ${SUPPORTED_HPLC_FORMATS.join(', ')}.`;
+}
 export async function readAnalyticalFile(bytes: ArrayBuffer, filename: string, sheetName?: string) {
+  const formatError = checkHplcFormat(filename);
+  if (formatError) throw new Error(formatError);
   if(bytes.byteLength>5*1024*1024)throw new Error('HPLC parsing supports originals up to 5 MB; the original is retained.');
   let matrix: string[][]; let sheets: string[]=[];
   if(filename.toLowerCase().endsWith('.xlsx')) {
