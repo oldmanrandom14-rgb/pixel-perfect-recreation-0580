@@ -26,6 +26,7 @@ export type Database = {
           timestamp: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           entity_id: string
@@ -61,6 +62,7 @@ export type Database = {
           manufacturing_date: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           batch_number: string
           batch_size: number
@@ -103,6 +105,7 @@ export type Database = {
           project_id: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string
@@ -144,9 +147,10 @@ export type Database = {
           engine_version: string
           id: string
           kind: string
-          parameters: Json
-          result: Json
+          parameters: NonNullable<Json>
+          result: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           calibration_id?: string | null
           created_at?: string
@@ -155,8 +159,8 @@ export type Database = {
           engine_version: string
           id?: string
           kind: string
-          parameters: Json
-          result: Json
+          parameters: NonNullable<Json>
+          result: NonNullable<Json>
         }
         Update: {
           calibration_id?: string | null
@@ -166,8 +170,8 @@ export type Database = {
           engine_version?: string
           id?: string
           kind?: string
-          parameters?: Json
-          result?: Json
+          parameters?: NonNullable<Json>
+          result?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -192,23 +196,24 @@ export type Database = {
           created_by: string
           id: string
           kind: string
-          mapping: Json
+          mapping: NonNullable<Json>
           parser_version: string
           raw_file_id: string
-          rows: Json
-          validation_messages: Json
+          rows: NonNullable<Json>
+          validation_messages: NonNullable<Json>
           validation_status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
           id?: string
           kind: string
-          mapping: Json
+          mapping: NonNullable<Json>
           parser_version: string
           raw_file_id: string
-          rows: Json
-          validation_messages: Json
+          rows: NonNullable<Json>
+          validation_messages: NonNullable<Json>
           validation_status: string
         }
         Update: {
@@ -216,11 +221,11 @@ export type Database = {
           created_by?: string
           id?: string
           kind?: string
-          mapping?: Json
+          mapping?: NonNullable<Json>
           parser_version?: string
           raw_file_id?: string
-          rows?: Json
-          validation_messages?: Json
+          rows?: NonNullable<Json>
+          validation_messages?: NonNullable<Json>
           validation_status?: string
         }
         Relationships: [
@@ -239,6 +244,7 @@ export type Database = {
           full_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string
@@ -260,6 +266,7 @@ export type Database = {
           name: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string
@@ -294,6 +301,7 @@ export type Database = {
           uploaded_at: string
           uploaded_by: string
         }
+        ComputedFields: never
         Insert: {
           batch_id: string
           category: string
@@ -340,6 +348,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -357,7 +366,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      can_write_lab: { Args: never; Returns: boolean }
+      can_write_lab: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -365,7 +374,7 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_lab_member: { Args: never; Returns: boolean }
+      is_lab_member: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       app_role:
