@@ -1,5 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { LayoutDashboard, Activity, Beaker, Atom, BrainCircuit, ShieldCheck, Settings, FlaskConical, Folder, Layers, Upload } from "lucide-react";
+import { MODULES } from "@/lib/analyses/registry";
+import { MessageSquareText, SlidersHorizontal, LayoutDashboard, Activity, Beaker, Atom, BrainCircuit, ShieldCheck, Settings, FlaskConical, Folder, Layers, Upload } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
   SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarFooter,
@@ -50,6 +51,22 @@ export function AppSidebar() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+        <SidebarGroup>
+          <SidebarGroupLabel>Analysis tools</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {MODULES.map((m) => (
+                <SidebarMenuItem key={m.id}>
+                  <SidebarMenuButton asChild isActive={path === `/analyses/${m.id}`} tooltip={m.name}>
+                    <Link to="/analyses/$moduleId" params={{ moduleId: m.id }}><m.icon className="h-4 w-4" /><span>{m.name}</span></Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+              <SidebarMenuItem><SidebarMenuButton asChild isActive={path === "/assistant"} tooltip="AI Assistant"><Link to="/assistant"><MessageSquareText className="h-4 w-4" /><span>AI Assistant</span></Link></SidebarMenuButton></SidebarMenuItem>
+              <SidebarMenuItem><SidebarMenuButton asChild isActive={path === "/ai-settings"} tooltip="AI Model Connection"><Link to="/ai-settings"><SlidersHorizontal className="h-4 w-4" /><span>AI Model Connection</span></Link></SidebarMenuButton></SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AiSettingsRouteImport } from './routes/ai-settings'
+import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as AuditRouteImport } from './routes/audit'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DissolutionRouteImport } from './routes/dissolution'
@@ -25,6 +27,7 @@ import { Route as AuthenticatedHplcLabRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedImportsRouteImport } from './routes/_authenticated/imports'
 import { Route as AuthenticatedLabAuditRouteImport } from './routes/_authenticated/lab-audit'
 import { Route as AuthenticatedProjectsRouteImport } from './routes/_authenticated/projects'
+import { Route as AnalysesModuleIdRouteImport } from './routes/analyses.$moduleId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -33,6 +36,16 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiSettingsRoute = AiSettingsRouteImport.update({
+  id: '/ai-settings',
+  path: '/ai-settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuditRoute = AuditRouteImport.update({
@@ -106,9 +119,16 @@ const AuthenticatedProjectsRoute = AuthenticatedProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AnalysesModuleIdRoute = AnalysesModuleIdRouteImport.update({
+  id: '/analyses/$moduleId',
+  path: '/analyses/$moduleId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ai-settings': typeof AiSettingsRoute
+  '/assistant': typeof AssistantRoute
   '/audit': typeof AuditRoute
   '/auth': typeof AuthRoute
   '/dissolution': typeof DissolutionRoute
@@ -123,9 +143,12 @@ export interface FileRoutesByFullPath {
   '/imports': typeof AuthenticatedImportsRoute
   '/lab-audit': typeof AuthenticatedLabAuditRoute
   '/projects': typeof AuthenticatedProjectsRoute
+  '/analyses/$moduleId': typeof AnalysesModuleIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ai-settings': typeof AiSettingsRoute
+  '/assistant': typeof AssistantRoute
   '/audit': typeof AuditRoute
   '/auth': typeof AuthRoute
   '/dissolution': typeof DissolutionRoute
@@ -140,11 +163,14 @@ export interface FileRoutesByTo {
   '/imports': typeof AuthenticatedImportsRoute
   '/lab-audit': typeof AuthenticatedLabAuditRoute
   '/projects': typeof AuthenticatedProjectsRoute
+  '/analyses/$moduleId': typeof AnalysesModuleIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/ai-settings': typeof AiSettingsRoute
+  '/assistant': typeof AssistantRoute
   '/audit': typeof AuditRoute
   '/auth': typeof AuthRoute
   '/dissolution': typeof DissolutionRoute
@@ -159,11 +185,14 @@ export interface FileRoutesById {
   '/_authenticated/imports': typeof AuthenticatedImportsRoute
   '/_authenticated/lab-audit': typeof AuthenticatedLabAuditRoute
   '/_authenticated/projects': typeof AuthenticatedProjectsRoute
+  '/analyses/$moduleId': typeof AnalysesModuleIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/ai-settings'
+    | '/assistant'
     | '/audit'
     | '/auth'
     | '/dissolution'
@@ -178,9 +207,12 @@ export interface FileRouteTypes {
     | '/imports'
     | '/lab-audit'
     | '/projects'
+    | '/analyses/$moduleId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/ai-settings'
+    | '/assistant'
     | '/audit'
     | '/auth'
     | '/dissolution'
@@ -195,10 +227,13 @@ export interface FileRouteTypes {
     | '/imports'
     | '/lab-audit'
     | '/projects'
+    | '/analyses/$moduleId'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/ai-settings'
+    | '/assistant'
     | '/audit'
     | '/auth'
     | '/dissolution'
@@ -213,11 +248,14 @@ export interface FileRouteTypes {
     | '/_authenticated/imports'
     | '/_authenticated/lab-audit'
     | '/_authenticated/projects'
+    | '/analyses/$moduleId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AiSettingsRoute: typeof AiSettingsRoute
+  AssistantRoute: typeof AssistantRoute
   AuditRoute: typeof AuditRoute
   AuthRoute: typeof AuthRoute
   DissolutionRoute: typeof DissolutionRoute
@@ -226,6 +264,7 @@ export interface RootRouteChildren {
   PredictionsRoute: typeof PredictionsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SettingsRoute: typeof SettingsRoute
+  AnalysesModuleIdRoute: typeof AnalysesModuleIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -242,6 +281,20 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-settings': {
+      id: '/ai-settings'
+      path: '/ai-settings'
+      fullPath: '/ai-settings'
+      preLoaderRoute: typeof AiSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/audit': {
@@ -342,6 +395,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProjectsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/analyses/$moduleId': {
+      id: '/analyses/$moduleId'
+      path: '/analyses/$moduleId'
+      fullPath: '/analyses/$moduleId'
+      preLoaderRoute: typeof AnalysesModuleIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -369,6 +429,8 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AiSettingsRoute: AiSettingsRoute,
+  AssistantRoute: AssistantRoute,
   AuditRoute: AuditRoute,
   AuthRoute: AuthRoute,
   DissolutionRoute: DissolutionRoute,
@@ -377,6 +439,7 @@ const rootRouteChildren: RootRouteChildren = {
   PredictionsRoute: PredictionsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SettingsRoute: SettingsRoute,
+  AnalysesModuleIdRoute: AnalysesModuleIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -57,6 +57,7 @@
   --color-destructive-soft: var(--destructive-soft);
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
+  --color-warning-foreground: var(--warning-foreground);
   --color-zebra: var(--zebra);
   --color-viewer: var(--viewer);
   --color-viewer-foreground: var(--viewer-foreground);
@@ -97,6 +98,7 @@
   --destructive-soft: oklch(0.95 0.04 25);
   --warning: oklch(0.7 0.16 70);
   --warning-soft: oklch(0.96 0.05 85);
+  --warning-foreground: oklch(0.25 0.05 70);
   --border: oklch(0.925 0.012 255);
   --input: oklch(0.925 0.012 255);
   --ring: oklch(0.6 0.118 184.704);

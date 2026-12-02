@@ -16,6 +16,8 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/lab/app-sidebar";
 import { AppHeader } from "@/components/lab/app-header";
 import { LabSession } from '@/components/lab/session';
+import { EvidenceProvider } from '@/lib/analyses/evidence-store';
+import { Toaster } from '@/components/ui/sonner';
 import { useRouterState } from '@tanstack/react-router';
 
 function NotFoundComponent() {
@@ -123,21 +125,26 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const path = useRouterState({select:r=>r.location.pathname});
   const demo = ['/','/hplc','/dissolution','/molecular','/audit','/settings'].includes(path);
+  const exploratory = path.startsWith('/analyses/') || path==='/assistant';
 
   return (
     <QueryClientProvider client={queryClient}>
       <LabSession>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <EvidenceProvider>
       <SidebarProvider>
         <AppSidebar />
         <SidebarInset>
           <AppHeader />
           <main className="flex-1 p-4 md:p-6 lg:p-8">
             {demo && <div className="mb-5 border-l-4 border-warning bg-warning-soft px-4 py-3 text-sm text-warning">Demonstration only — sample records and controls are not connected to measured laboratory data. No regulatory validation claimed.</div>}
+            {exploratory && <div className="mb-5 border-l-4 border-warning bg-warning-soft px-4 py-3 text-sm text-warning-foreground">Exploratory analysis workspace — calculations run in this browser on reference or imported data and are not saved as laboratory records. Thresholds are provisional; no regulatory validation claimed.</div>}
             <Outlet />
           </main>
         </SidebarInset>
       </SidebarProvider>
+      <Toaster />
+      </EvidenceProvider>
       </LabSession>
     </QueryClientProvider>
   );
