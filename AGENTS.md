@@ -15,3 +15,5 @@
 - Profiles hold names only and protected user_roles hold permissions; new accounts have no lab role until explicitly assigned to prevent public signup granting laboratory access.
 - Live HPLC math is pure in hplc-engine.ts; only authenticated writer-checked server functions persist mapped datasets and results from checksum-verified originals, keeping scientific inputs independent of demo fixtures.
 - HPLC datasets and calculations are append-only versions with server-only insertion, source references and creation audits; corrections create new records to preserve provenance.
+- Exploratory analysis tools (UV–Vis, DSC/TGA, HPLC/dissolution reports) are plugins in src/lib/analyses/registry.ts rendered at /analyses/$moduleId; they compute in the browser and never write laboratory records. Why: keep exploratory work distinct from checksum-verified live records.
+- AI connects to any OpenAI-compatible server (Ollama, LM Studio, Hugging Face router); off by default, hosted mode requires sign-in and AI_BASE_URL/AI_MODEL/AI_API_KEY secrets; answers pass grounding checks. Why: the model narrates verified evidence, never computes.

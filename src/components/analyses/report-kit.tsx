@@ -11,7 +11,7 @@ export function useDataset(url: string, defaultName: string) {
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     let live = true;
-    fetch(url).then((r) => { if (!r.ok) throw new Error(`Could not load ${defaultName}`); return r.text(); })
+    fetch(url).then((r) => { if (!r.ok) throw new Error(`Reference dataset ${defaultName} is not available yet — use Import CSV to load your own file.`); return r.text(); })
       .then((t) => live && setState({ rows: parseTable(t), name: defaultName, source: "reference dataset" }))
       .catch((e: unknown) => live && setError(e instanceof Error ? e.message : "Load failed"));
     return () => { live = false; };

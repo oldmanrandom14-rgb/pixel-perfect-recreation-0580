@@ -5,7 +5,7 @@ import { sha256 } from './lab-foundation';
 import { readAnalyticalFile } from './hplc-reader';
 import { mapRows, calculateCalibration, calculateAssay, calibrationParameters, assayParameters, ENGINE_VERSION, PARSER_VERSION, type AnalyticalRow, type CalibrationResult } from './hplc-engine';
 import type { Json } from '@/integrations/supabase/types';
-const json=(value:unknown):Json=>JSON.parse(JSON.stringify(value)) as Json;
+const json=(value:unknown):NonNullable<Json>=>JSON.parse(JSON.stringify(value)) as NonNullable<Json>;
 const sourceInput=z.object({rawFileId:z.string().uuid(),sheet:z.string().optional()});
 export const getHplc=createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
   const [datasets,calculations]=await Promise.all([context.supabase.from('hplc_datasets').select('*').order('created_at',{ascending:false}),context.supabase.from('hplc_calculations').select('*').order('created_at',{ascending:false})]);
