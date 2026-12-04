@@ -17,3 +17,5 @@
 - HPLC datasets and calculations are append-only versions with server-only insertion, source references and creation audits; corrections create new records to preserve provenance.
 - Exploratory analysis tools (UV–Vis, DSC/TGA, HPLC/dissolution reports) are plugins in src/lib/analyses/registry.ts rendered at /analyses/$moduleId; they compute in the browser and never write laboratory records. Why: keep exploratory work distinct from checksum-verified live records.
 - AI connects to any OpenAI-compatible server (Ollama, LM Studio, Hugging Face router); off by default, hosted mode requires sign-in and AI_BASE_URL/AI_MODEL/AI_API_KEY secrets; answers pass grounding checks. Why: the model narrates verified evidence, never computes.
+
+- Batch results are derived on read from stored assay calculations via dataset→original→batch (src/lib/batch-results.ts), never copied into a new table. Why: one source of truth keeps provenance intact.

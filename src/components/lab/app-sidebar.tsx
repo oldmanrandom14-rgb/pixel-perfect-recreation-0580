@@ -11,6 +11,7 @@ export const navItems = [
   { title: "Projects", url: "/projects", icon: Folder },
   { title: "Formulations", url: "/formulations", icon: FlaskConical },
   { title: "Batches", url: "/batches", icon: Layers },
+  { title: "Batch Comparison", url: "/batch-compare", icon: Layers },
   { title: "Original Files", url: "/imports", icon: Upload },
   { title: "HPLC Laboratory", url: "/hplc-lab", icon: Activity },
   { title: "HPLC Demonstration", url: "/hplc", icon: Activity },

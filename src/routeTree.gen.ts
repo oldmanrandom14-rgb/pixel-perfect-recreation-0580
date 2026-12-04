@@ -21,6 +21,7 @@ import { Route as MolecularRouteImport } from './routes/molecular'
 import { Route as PredictionsRouteImport } from './routes/predictions'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as AuthenticatedBatchCompareRouteImport } from './routes/_authenticated/batch-compare'
 import { Route as AuthenticatedBatchesRouteImport } from './routes/_authenticated/batches'
 import { Route as AuthenticatedFormulationsRouteImport } from './routes/_authenticated/formulations'
 import { Route as AuthenticatedHplcLabRouteImport } from './routes/_authenticated/hplc-lab'
@@ -88,6 +89,12 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedBatchCompareRoute =
+  AuthenticatedBatchCompareRouteImport.update({
+    id: '/batch-compare',
+    path: '/batch-compare',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedBatchesRoute = AuthenticatedBatchesRouteImport.update({
   id: '/batches',
   path: '/batches',
@@ -137,6 +144,7 @@ export interface FileRoutesByFullPath {
   '/predictions': typeof PredictionsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
+  '/batch-compare': typeof AuthenticatedBatchCompareRoute
   '/batches': typeof AuthenticatedBatchesRoute
   '/formulations': typeof AuthenticatedFormulationsRoute
   '/hplc-lab': typeof AuthenticatedHplcLabRoute
@@ -157,6 +165,7 @@ export interface FileRoutesByTo {
   '/predictions': typeof PredictionsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
+  '/batch-compare': typeof AuthenticatedBatchCompareRoute
   '/batches': typeof AuthenticatedBatchesRoute
   '/formulations': typeof AuthenticatedFormulationsRoute
   '/hplc-lab': typeof AuthenticatedHplcLabRoute
@@ -179,6 +188,7 @@ export interface FileRoutesById {
   '/predictions': typeof PredictionsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
+  '/_authenticated/batch-compare': typeof AuthenticatedBatchCompareRoute
   '/_authenticated/batches': typeof AuthenticatedBatchesRoute
   '/_authenticated/formulations': typeof AuthenticatedFormulationsRoute
   '/_authenticated/hplc-lab': typeof AuthenticatedHplcLabRoute
@@ -201,6 +211,7 @@ export interface FileRouteTypes {
     | '/predictions'
     | '/reset-password'
     | '/settings'
+    | '/batch-compare'
     | '/batches'
     | '/formulations'
     | '/hplc-lab'
@@ -221,6 +232,7 @@ export interface FileRouteTypes {
     | '/predictions'
     | '/reset-password'
     | '/settings'
+    | '/batch-compare'
     | '/batches'
     | '/formulations'
     | '/hplc-lab'
@@ -242,6 +254,7 @@ export interface FileRouteTypes {
     | '/predictions'
     | '/reset-password'
     | '/settings'
+    | '/_authenticated/batch-compare'
     | '/_authenticated/batches'
     | '/_authenticated/formulations'
     | '/_authenticated/hplc-lab'
@@ -353,6 +366,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/batch-compare': {
+      id: '/_authenticated/batch-compare'
+      path: '/batch-compare'
+      fullPath: '/batch-compare'
+      preLoaderRoute: typeof AuthenticatedBatchCompareRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/batches': {
       id: '/_authenticated/batches'
       path: '/batches'
@@ -406,6 +426,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedBatchCompareRoute: typeof AuthenticatedBatchCompareRoute
   AuthenticatedBatchesRoute: typeof AuthenticatedBatchesRoute
   AuthenticatedFormulationsRoute: typeof AuthenticatedFormulationsRoute
   AuthenticatedHplcLabRoute: typeof AuthenticatedHplcLabRoute
@@ -415,6 +436,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedBatchCompareRoute: AuthenticatedBatchCompareRoute,
   AuthenticatedBatchesRoute: AuthenticatedBatchesRoute,
   AuthenticatedFormulationsRoute: AuthenticatedFormulationsRoute,
   AuthenticatedHplcLabRoute: AuthenticatedHplcLabRoute,

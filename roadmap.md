@@ -11,4 +11,5 @@ Current scope completed: Phase 2 core. Verified 31 tests, authenticated stored-o
 ## Merged from Spectrum Assay Studio
 - [x] UV–Vis, DSC/TGA, HPLC and dissolution analysis tools, AI assistant with grounding checks, AI model connection page (Hugging Face / local).
 - [ ] Bundled reference datasets: waiting on the owner to upload the four CSV files (they belonged to the other project).
-- [ ] Batch result snapshots + batch comparison: to be rebuilt on this app's batch records (the other app used a separate batch table).
+- [x] Batch results + comparison on existing batch records (/batch-compare), CSV exports for comparisons, sample results and analysis tools.
+- [ ] Default shared admin login (admin1/admin1) declined for security; first administrator must be a named account the owner identifies.

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { ImportButton, StatusPill } from "@/components/layout/kit";
 import { parseTable } from "@/lib/csv";
+import { downloadCsv } from "@/lib/csv-export";
 import type { ModuleEvidence } from "@/lib/analyses/types";
 
 /** Loads a bundled reference CSV, replaceable by a user import. */
@@ -42,6 +43,7 @@ export function ReportBar({ fileName, source, columns, onImport, evidence }: { f
     a.href = URL.createObjectURL(blob); a.download = `${evidence.moduleId}-report.md`; a.click();
     URL.revokeObjectURL(a.href);
   };
+  const csv = () => { if (evidence) downloadCsv(`${evidence.moduleId}-results.csv`, evidence.items.map((i) => ({ id: i.id, result: i.label, value: i.value, unit: i.unit ?? "", dataset: fileName, source: evidence.dataset }))); };
   return (
     <div className="grid gap-3 rounded-lg border bg-card p-4 shadow-card sm:flex sm:items-center sm:justify-between print:hidden">
       <div className="min-w-0">
@@ -51,6 +53,7 @@ export function ReportBar({ fileName, source, columns, onImport, evidence }: { f
       <div className="flex shrink-0 flex-wrap gap-2">
         <ImportButton onText={onImport} label="Import CSV" />
         <button onClick={download} disabled={!evidence} className="inline-flex items-center gap-2 rounded-md border bg-card px-3 py-2 text-sm font-medium hover:bg-muted disabled:opacity-50"><Download className="size-4" /> Report</button>
+        <button onClick={csv} disabled={!evidence} className="inline-flex items-center gap-2 rounded-md border bg-card px-3 py-2 text-sm font-medium hover:bg-muted disabled:opacity-50"><Download className="size-4" /> CSV</button>
         <button onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"><Printer className="size-4" /> Print / PDF</button>
       </div>
     </div>
